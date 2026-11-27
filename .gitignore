@@ -1,0 +1,9 @@
+# Written by Claude Code at each load of a mod: the editor's type declarations.
+.claude-plugin/types/
+**/.claude-plugin/types/
+.mcpb-cache/
+*.log
+.DS_Store
+*~
+*.swp
+node_modules/

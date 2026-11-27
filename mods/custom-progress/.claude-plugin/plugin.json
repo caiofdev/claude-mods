@@ -1,0 +1,29 @@
+{
+  "name": "custom-progress",
+  "version": "0.1.0",
+  "description": "Progress band above the prompt and a live Agents panel for monitoring subagents (steps, context fill, estimated cost).",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "UI language. auto follows Claude Code's language setting, then LANG / locale, falling back to English.",
+      "default": "auto",
+      "options": ["auto", "en", "pt", "es"]
+    },
+    "autoOpen": {
+      "type": "string",
+      "title": "Auto-open Agents panel",
+      "description": "filtered: open when a plan is reported or a planned agent starts. any: open once per session when any subagent starts.",
+      "default": "filtered",
+      "options": ["filtered", "any"]
+    },
+    "animations": {
+      "type": "string",
+      "title": "Animations",
+      "description": "auto respects prefersReducedMotion; on / off force it.",
+      "default": "auto",
+      "options": ["auto", "on", "off"]
+    }
+  }
+}
