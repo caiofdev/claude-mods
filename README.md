@@ -29,22 +29,3 @@ claude plugin install custom-progress --marketplace caiofdev/claude-mods
 ```
 
 In the desktop app, where `/plugin` doesn't run: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `caiofdev/claude-mods`, and then **Add plugin**.
-
-## Developing a new mod
-
-![Developing a new mod: create the folder, add it to the marketplace, run it live, then validate and test](docs/images/new-mod.webp)
-
-1. Create `mods/<name>/` with `.claude-plugin/plugin.json`, `hooks/hooks.json` and `hooks/register.tsx`.
-2. Add the mod to `.claude-plugin/marketplace.json`, with `"source": "./mods/<name>"`.
-3. Run the session with the mod's folder so it reloads on every change:
-
-   ```
-   claude --plugin-dir mods/<name>
-   ```
-
-4. Before submitting:
-
-   ```
-   claude plugin validate mods/<name>
-   claude plugin test mods/<name>
-   ```
