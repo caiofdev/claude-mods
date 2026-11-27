@@ -1,44 +1,44 @@
 # claude-mods
 
-Mods para o [Claude Code](https://claude.com/claude-code): mudanças na interface e no comportamento do próprio Claude Code, como painéis, barras, comandos e hooks. Cada mod fica numa pasta em `mods/`, e o repositório é um marketplace de onde qualquer um deles se instala com uma linha.
+Mods for [Claude Code](https://claude.com/claude-code): changes to Claude Code's own interface and behavior, such as panels, bars, commands and hooks. Each mod lives in its own folder under `mods/`, and the repository is a marketplace from which any of them can be installed with a single line.
 
 ## Mods
 
-| Mod | O que faz |
+| Mod | What it does |
 |---|---|
-| [custom-progress](mods/custom-progress) | Barra de progresso acima do prompt e painel de agentes ao vivo, com mascotes em pixel art que se vestem conforme o que cada subagente está fazendo. |
+| [custom-progress](mods/custom-progress) | A progress bar above the prompt and a live agents panel, with pixel-art mascots that dress up according to what each subagent is doing. |
 
-## Instalação
+## Installation
 
-No prompt de uma sessão do Claude Code no terminal:
+From the prompt of a Claude Code session in the terminal:
 
 ```
 /plugin install custom-progress --marketplace caiofdev/claude-mods
 ```
 
-Responda `y` para adicionar o marketplace e escolha o escopo (o de usuário vem primeiro).
+Answer `y` to add the marketplace and pick the scope (user scope comes first).
 
-Pelo shell:
+From the shell:
 
 ```
 claude plugin install custom-progress --marketplace caiofdev/claude-mods
 ```
 
-No app desktop, onde `/plugin` não roda: clique em **+** ao lado da caixa do prompt, depois em **Plugins**, **Add marketplace** com `caiofdev/claude-mods`, e então **Add plugin**.
+In the desktop app, where `/plugin` doesn't run: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `caiofdev/claude-mods`, and then **Add plugin**.
 
-## Desenvolvendo um mod novo
+## Developing a new mod
 
-1. Crie `mods/<nome>/` com `.claude-plugin/plugin.json`, `hooks/hooks.json` e `hooks/register.tsx`.
-2. Acrescente o mod em `.claude-plugin/marketplace.json`, com `"source": "./mods/<nome>"`.
-3. Rode a sessão com a pasta do mod para ele recarregar a cada mudança:
-
-   ```
-   claude --plugin-dir mods/<nome>
-   ```
-
-4. Antes de enviar:
+1. Create `mods/<name>/` with `.claude-plugin/plugin.json`, `hooks/hooks.json` and `hooks/register.tsx`.
+2. Add the mod to `.claude-plugin/marketplace.json`, with `"source": "./mods/<name>"`.
+3. Run the session with the mod's folder so it reloads on every change:
 
    ```
-   claude plugin validate mods/<nome>
-   claude plugin test mods/<nome>
+   claude --plugin-dir mods/<name>
+   ```
+
+4. Before submitting:
+
+   ```
+   claude plugin validate mods/<name>
+   claude plugin test mods/<name>
    ```

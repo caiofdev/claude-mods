@@ -1,12 +1,12 @@
 {
   "name": "claude-mods",
   "owner": { "name": "caiofdev" },
-  "metadata": { "description": "Mods do Claude Code: painéis, barras, comandos e hooks." },
+  "metadata": { "description": "Mods for Claude Code: panels, bars, commands and hooks." },
   "plugins": [
     {
       "name": "custom-progress",
       "source": "./mods/custom-progress",
-      "description": "Barra de progresso acima do prompt e painel de agentes ao vivo, com mascotes em pixel art."
+      "description": "A progress bar above the prompt and a live agents panel, with pixel-art mascots."
     }
   ]
 }
