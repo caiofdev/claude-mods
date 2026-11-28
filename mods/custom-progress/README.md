@@ -44,6 +44,11 @@ A barra se esconde sozinha 15 segundos depois que o fluxo chega a 100% sem nenhu
 
 No app desktop os mascotes são SVG animados. No terminal, são desenhados com blocos coloridos.
 
+## Abrir o painel sem comando
+
+- **Rodapé do prompt:** o botão `● Agentes` fica à direita, depois dos modos do Claude Code, e está sempre visível. Com agentes rodando, ele fica laranja e mostra `×N`. Um clique abre ou fecha o painel.
+- **Clique direito (app desktop):** o menu da conversa ganha a linha "Abrir painel de agentes" ("Fechar…" quando já está aberto), com o tamanho da equipe e as tarefas embaixo.
+
 ## Comandos
 
 - `/agents-info`: abre ou fecha o painel.

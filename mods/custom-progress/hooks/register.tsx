@@ -17,6 +17,7 @@ import {
   autoOpen,
   classify,
   ctx,
+  isPaneOpen,
   kindNow,
   matches,
   num,
@@ -350,6 +351,49 @@ export const register: Register = (on, options) => {
         {crewButton}
         {closeButton}
       </Box>
+    )
+  })
+
+  // ── Footer button: always there, at the right of the prompt footer ───────
+  on('ui.render', { component: 'SessionMode' }, async ($, e, next) => {
+    const engine = await next(e)
+    const snap = await read($, snapAtom)
+    const { Box, Text, Button } = $.ui.resolve(e)
+    const crew = snap.agents.filter(a => a.bucket === 'running').length
+    const t = ctx.t
+
+    return (
+      <Box flexDirection="row" gap={1}>
+        {engine}
+        <Button key="agents-footer" plain onPress={() => togglePane($)}>
+          <Text color={crew > 0 ? ACCENT : 'inactive'}>●</Text>
+          {` ${t.agentsTitle}`}
+          {crew > 0 ? <Text color={ACCENT}>{` ×${crew}`}</Text> : ''}
+        </Button>
+      </Box>
+    )
+  }).catch(($, e, next) => next(e))
+
+  // ── Desktop right-click menu ─────────────────────────────────────────────
+  on('ui.render', { component: 'ContextMenu' }, async ($, e) => {
+    const flow = await read($, flowAtom)
+    const snap = await read($, snapAtom)
+    const { Button, Text } = $.ui.resolve(e)
+    const t = ctx.t
+    const isOpen = await isPaneOpen($)
+    const crew = snap.agents.filter(a => a.bucket === 'running').length
+    const detail = [
+      `${t.crew}: ${crew}`,
+      flow && flow.planned > 0 ? `${t.tasksCap} ${flow.accepted}/${flow.planned}` : null,
+    ]
+      .filter(Boolean)
+      .join(' · ')
+
+    return (
+      <Button key="agents-menu" onPress={() => togglePane($)}>
+        {isOpen ? t.closePanel : t.openPanel}
+        <Text dimColor>{detail}</Text>
+      </Button>
     )
   })
 

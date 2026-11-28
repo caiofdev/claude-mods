@@ -1,6 +1,6 @@
 {
   "name": "custom-progress",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Progress band above the prompt and a live Agents panel for monitoring subagents (steps, context fill, estimated cost).",
   "types": "./types/index.d.ts",
   "userConfig": {

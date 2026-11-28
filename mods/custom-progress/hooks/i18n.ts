@@ -2,6 +2,8 @@ export type Lang = 'en' | 'pt' | 'es'
 
 const STRINGS = {
   en: {
+    openPanel: 'Open agents panel',
+    closePanel: 'Close agents panel',
     cleared: 'Flow cleared; the band comes back with the next progress report.',
     tasksCap: 'Tasks',
     cost: 'Cost',
@@ -52,6 +54,8 @@ const STRINGS = {
     act_idle: 'idle',
   },
   pt: {
+    openPanel: 'Abrir painel de agentes',
+    closePanel: 'Fechar painel de agentes',
     cleared: 'Fluxo limpo; a barra volta no próximo progresso reportado.',
     tasksCap: 'Tarefas',
     cost: 'Custo',
@@ -102,6 +106,8 @@ const STRINGS = {
     act_idle: 'ocioso',
   },
   es: {
+    openPanel: 'Abrir panel de agentes',
+    closePanel: 'Cerrar panel de agentes',
     cleared: 'Flujo borrado; la barra vuelve con el próximo progreso.',
     tasksCap: 'Tareas',
     cost: 'Costo',

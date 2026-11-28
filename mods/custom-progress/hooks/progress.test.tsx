@@ -44,10 +44,13 @@ const PANE = {
   },
 } as const
 
-function engine(on: On, agents: readonly AgentInfo[]) {
+function engine(on: On, agents: readonly AgentInfo[], onOpen?: () => void) {
   on('command.register', () => ({ value: { command: 'agents-info' } }))
   on('tool.register', (_, e) => ({ value: { tool: `mcp__custom-progress__${(e as { name: string }).name}` } }))
-  on('ui.open', () => ({ value: { isPlaced: true } }))
+  on('ui.open', () => {
+    onOpen?.()
+    return { value: { isPlaced: true } }
+  })
   on('ui.panes', () => ({ value: [] }))
   on('agent.list', () => ({ value: [...agents] }))
   on('clock.now', () => ({ value: NOW }))
@@ -187,4 +190,50 @@ test('the critter dresses for what the agent does', async ($, on) => {
       await pane.unmount()
     }
   }
+})
+
+test('the footer button sits beside the modes and toggles the panel', async ($, on) => {
+  let opens = 0
+  engine(on, [AGENT], () => {
+    opens += 1
+  })
+  // The engine's own footer labels.
+  on('ui.render', { component: 'SessionMode' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+    return <Text dimColor>focus</Text>
+  })
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+
+  for (const surface of ['terminal', 'desktop'] as const) {
+    const footer = await $.ui.mount({
+      plugin: 'custom-progress',
+      component: 'SessionMode',
+      requestId: 'footer',
+      surface,
+      props: { modes: ['focus'] },
+    } as never)
+    expect(await footer.find({ type: 'Text', text: /^focus$/ })).toBeTruthy()
+    expect((await footer.find({ type: 'Button', key: 'agents-footer' }))?.text).toBe('● Agentes ×1')
+    const before = opens
+    await footer.press({ key: 'agents-footer' })
+    expect(opens).toBe(before + 1)
+    await footer.unmount()
+  }
+})
+
+test('the desktop right-click menu offers the panel', async ($, on) => {
+  engine(on, [AGENT])
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+
+  const menu = await $.ui.mount({
+    plugin: 'custom-progress',
+    component: 'ContextMenu',
+    requestId: 'menu',
+    surface: 'desktop',
+    props: {},
+  } as never)
+  const row = await menu.find({ type: 'Button', key: 'agents-menu' })
+  expect(row?.text).toContain('Abrir painel de agentes')
+  expect(row?.text).toContain('Equipe: 1')
+  await menu.unmount()
 })
